@@ -1,0 +1,20 @@
+CREATE TABLE `eventSubmissions` (
+	`id` int AUTO_INCREMENT NOT NULL,
+	`eventTitle` varchar(255) NOT NULL,
+	`description` text,
+	`eventType` enum('Tournament','Free Play Night','Special Event') NOT NULL,
+	`venueName` varchar(255) NOT NULL,
+	`venueAddress` text,
+	`startTime` timestamp NOT NULL,
+	`recurring` varchar(64),
+	`eventPageUrl` varchar(512) NOT NULL,
+	`submitterEmail` varchar(320) NOT NULL,
+	`submitterName` varchar(128),
+	`status` enum('pending','approved','rejected') NOT NULL DEFAULT 'pending',
+	`adminNotes` text,
+	`reviewedByUserId` int,
+	`reviewedAt` timestamp,
+	`createdAt` timestamp NOT NULL DEFAULT (now()),
+	`updatedAt` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,
+	CONSTRAINT `eventSubmissions_id` PRIMARY KEY(`id`)
+);

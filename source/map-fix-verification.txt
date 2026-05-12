@@ -1,0 +1,9 @@
+Map Fix Verification:
+- "CLICK TO ACTIVATE MAP" overlay is visible (element index 64)
+- Map shows all venues across US (CA cluster on left, DE cluster on right)
+- Map is zoomed out to show full continental US
+- Zoom controls are hidden while locked
+- Card hover does NOT trigger map flyTo (MapController has active=false check)
+- Marker highlights disabled when map is not activated
+- Popups disabled when map is not activated
+- Single venue pages (e.g., /venue/eightytwo) are unaffected — always active

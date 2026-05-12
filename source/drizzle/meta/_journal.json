@@ -1,0 +1,55 @@
+{
+  "version": "7",
+  "dialect": "mysql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "5",
+      "when": 1776750218837,
+      "tag": "0000_left_vermin",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "5",
+      "when": 1776750870488,
+      "tag": "0001_groovy_paladin",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1776751546902,
+      "tag": "0002_damp_jean_grey",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "5",
+      "when": 1776751614217,
+      "tag": "0003_gorgeous_bastion",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "5",
+      "when": 1776983225032,
+      "tag": "0004_melodic_sphinx",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "5",
+      "when": 1776984007042,
+      "tag": "0005_careless_marauders",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "5",
+      "when": 1777432082498,
+      "tag": "0006_cool_dark_phoenix",
+      "breakpoints": true
+    }
+  ]
+}

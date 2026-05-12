@@ -1,0 +1,81 @@
+# ============================================
+# AtariNights Environment Variables
+# ============================================
+# Rename this file to .env and fill in the values
+# ============================================
+
+# === Database ===
+# MySQL/TiDB connection string (the project uses Drizzle ORM with MySQL)
+DATABASE_URL=mysql://user:password@host:4000/database_name?ssl={"rejectUnauthorized":true}
+
+# === Authentication (Manus OAuth) ===
+# These are Manus-specific OAuth variables. If migrating to a different auth provider,
+# you'll need to replace the OAuth flow in server/_core/oauth.ts
+VITE_APP_ID=your_app_id
+OAUTH_SERVER_URL=https://your-oauth-server.com
+VITE_OAUTH_PORTAL_URL=https://your-oauth-portal.com
+
+# === Session Security ===
+# Secret key for signing JWT session cookies (generate a random 64-char hex string)
+JWT_SECRET=your_random_secret_key_here
+
+# === Owner Identity ===
+# The OpenID of the site owner (used for admin access and notifications)
+OWNER_OPEN_ID=your_owner_open_id
+OWNER_NAME=YourName
+
+# === Manus Built-in APIs (LLM, Storage, Image Generation, Notifications) ===
+# Server-side API URL and key for LLM calls, S3 storage, image generation, and notifications
+# If migrating away from Manus, replace these with your own providers:
+#   - LLM: OpenAI/Anthropic API (see server/_core/llm.ts)
+#   - Storage: AWS S3 directly (see server/storage.ts)
+#   - Image Generation: DALL-E/Stability API (see server/_core/imageGeneration.ts)
+#   - Notifications: Email/Push service (see server/_core/notification.ts)
+BUILT_IN_FORGE_API_URL=https://your-forge-api.com
+BUILT_IN_FORGE_API_KEY=your_forge_api_key
+
+# === Frontend API Access ===
+# Frontend-accessible versions of the Forge API (used for client-side features)
+VITE_FRONTEND_FORGE_API_URL=https://your-frontend-forge-api.com
+VITE_FRONTEND_FORGE_API_KEY=your_frontend_forge_api_key
+
+# === Analytics (Optional) ===
+# Manus analytics endpoint (can be replaced with Google Analytics, Plausible, etc.)
+VITE_ANALYTICS_ENDPOINT=https://your-analytics.com
+VITE_ANALYTICS_WEBSITE_ID=your_website_id
+
+# === App Branding ===
+VITE_APP_TITLE=AtariNights
+VITE_APP_LOGO=/favicon.ico
+
+# ============================================
+# MIGRATION NOTES
+# ============================================
+# 
+# 1. DATABASE: The project uses Drizzle ORM with MySQL. Any MySQL-compatible DB works.
+#    Run `pnpm db:push` after setting DATABASE_URL to create/migrate tables.
+#
+# 2. AUTH: The OAuth flow is Manus-specific (server/_core/oauth.ts).
+#    To use a different provider (Auth0, Clerk, NextAuth), replace:
+#    - server/_core/oauth.ts (OAuth callback handler)
+#    - client/src/const.ts (getLoginUrl function)
+#    - client/src/_core/hooks/useAuth.ts (auth state hook)
+#
+# 3. STORAGE: Files are stored in S3 via server/storage.ts.
+#    The helpers use BUILT_IN_FORGE_API_URL for presigned URLs.
+#    Replace with direct AWS S3 SDK calls if migrating.
+#
+# 4. LLM: Used for composing approval emails (server/_core/llm.ts).
+#    Replace with direct OpenAI/Anthropic API calls.
+#
+# 5. NOTIFICATIONS: Owner notifications use server/_core/notification.ts.
+#    Replace with email (SendGrid, SES) or push notifications.
+#
+# 6. HOSTING: The Express server listens on process.env.PORT (default 3000).
+#    Deploy on Railway, Render, Fly.io, or any Node.js host.
+#    IMPORTANT: Unlike Manus hosting, standard hosts route ALL requests to Express,
+#    so the server-side meta tag injection (metaTags.ts) will work correctly
+#    without the SSG workaround.
+#
+# 7. STATIC ASSETS: Replace CloudFront URLs in the code with your new CDN paths.
+#    See export/assets/ASSET_MANIFEST.md for the full URL mapping.

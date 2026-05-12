@@ -1,0 +1,135 @@
+
+- [x] Resolve merge conflicts from web-db-user upgrade (Home.tsx, NotFound.tsx, package.json)
+- [x] Design database schema for venues, events, reviews, and submissions
+- [x] Create API routes (tRPC procedures) for venues, events, reviews
+- [x] Seed database with all 21 California arcade venues and sample events
+- [x] Wire frontend to fetch venue data from API instead of static venueData.ts
+- [x] Write vitest tests for API routes
+- [x] Fix SEO: Add meta keywords to homepage
+- [x] Fix SEO: Optimize page title to 30-60 characters using document.title
+- [x] Fix SEO: Add alt text to all 13 images missing it
+- [x] Create venueSubmissions database table with status (pending/approved/rejected)
+- [x] Build tRPC API for creating submissions and managing approval
+- [x] Send owner notification when a new venue is submitted
+- [x] Update /submit page to use the new tRPC API instead of placeholder
+- [x] Build admin approval dashboard for reviewing/approving/rejecting submissions
+- [x] Write vitest tests for submission API routes
+- [x] Show expanded details on Featured Venues section, remove the "MORE" toggle
+- [x] Center the events in the Upcoming Events section
+- [x] Create server-side API endpoint for dashboard stats (venue count, event count, type breakdowns)
+- [x] Build Dashboard page at /dashboard with retro CRT styling matching the Claude design
+- [x] Add auto-refresh every 1 hour with progress bar, fetch count, and status display
+- [x] Add bottom links: homepage, add arcade, add event
+- [x] Route at /dashboard but NOT in the nav menu
+- [x] Add "Recent Submissions" feed to the /dashboard page showing latest arcade submissions with status
+- [x] Remove any admin panel links from /dashboard page (keep it read-only public)
+- [x] Ensure /admin/submissions is protected behind authentication (no public access)
+- [x] Verify /dashboard Recent Submissions feed with a real submission rendered
+- [x] Add Vitest coverage for venues.recentSubmissions endpoint
+- [x] Auto-create venue in venues table when admin approves a submission
+- [x] Generate slug from venue name for the new venue entry
+- [x] Add pendingEmails table to store LLM-composed approval emails
+- [x] Use LLM to compose personalized approval email on venue approval
+- [x] Build admin UI to view/copy pending emails from admin panel
+- [x] Update admin review mutation to trigger venue creation + email on approval
+- [x] Write Vitest tests for the approval-to-live pipeline
+- [x] Browser-test the full submit → approve → live flow end-to-end
+- [x] Make submitterEmail a required field on submission form and backend validation
+- [x] Make website a required field on submission form and backend validation
+- [x] Update Vitest tests to reflect required email and website
+- [x] Add verification note to venue submission form explaining review process
+- [x] Make event submissions require an official event page URL
+- [x] Add verification note to event submission form explaining review process
+- [x] Update event backend validation to require event page URL and submitter email
+- [x] BUG: Walt's Bar — investigated, confirmed it was original seed data (not a submission). Approval pipeline works correctly.
+- [x] Improve admin submissions panel UX for easier review workflow (auto-expand, verify button, info banner)
+- [x] Add clickable website link in submission details so admin can verify the site (DetailRow isLink prop on line 274)
+- [x] Add submission detail view with all fields clearly displayed (expandable cards with grid layout, all fields shown)
+- [x] Make approve/reject actions prominent and easy to access (large green APPROVE / red REJECT buttons in ReviewSection)
+- [x] Show pending count badge so admin knows submissions are waiting (TabButton badge prop shows count on VENUES/EVENTS tabs)
+- [x] BUG: Dashboard Recent Submissions feed — verified on live site, statuses correctly show APPROVED
+- [x] Remove splash screen — blocks social media OG image previews when posting links
+- [x] Verify OG meta tags are set for proper link previews on social media (added og:image, og:type, og:url, twitter:card)
+- [x] Map: auto-zoom to fit all registered arcades on load (fitBounds)
+- [x] Map: disable zoom in/out until user clicks on the map
+- [x] Create dynamic sitemap.xml with all static pages and individual venue pages
+- [x] Create boilerplate Privacy Policy page at /privacy with retro arcade styling
+- [x] Create boilerplate Contact page at /contact with retro arcade styling
+- [x] Register /privacy and /contact routes in App.tsx
+- [x] Add Privacy Policy and Contact links to footer only (NOT in main navigation)
+- [x] Add Google Analytics 4 tracking script (G-BJNRBZF5HM) to index.html
+- [x] Add Google Search Console verification meta tag to index.html (removed — site already verified)
+- [x] Add JSON-LD structured data (LocalBusiness schema) to venue detail pages
+- [x] Create blog data file (blogData.ts) with sample posts and TypeScript types
+- [x] Create /blog listing page with card grid (featured image, title, date, excerpt, Read More)
+- [x] Create /blog/[slug] detail page (hero image, title, author, date, reading time, full body, Back to Blog)
+- [x] Add 'Blog' to main navigation between EVENTS and SUBMIT
+- [x] Register /blog and /blog/:slug routes in App.tsx
+- [x] Style blog pages to match retro pixel aesthetic
+- [x] Replace static sitemap.xml with dynamic server-side sitemap endpoint
+- [x] Include all static pages, venue detail pages, and blog post pages in sitemap
+- [x] Sitemap auto-updates whenever venues or blog posts change
+- [x] Replace all 5 blog posts with new placeholder posts (new titles, slugs, body = CONTENT PLACEHOLDER)
+- [x] Replace placeholder content for best-retro-arcades-los-angeles with full article
+- [x] Replace placeholder content for best-barcades-san-francisco with full article
+- [x] Replace placeholder content for free-play-arcades-california with full article
+- [x] Replace placeholder content for best-retro-arcades-san-diego with full article
+- [x] Replace placeholder content for pinball-arcades-california with full article
+- [x] Generate hero image for best-retro-arcades-los-angeles (neon-lit arcade bar, LA vibe)
+- [x] Generate hero image for best-barcades-san-francisco (classic arcade bar, SF vibe)
+- [x] Generate hero image for free-play-arcades-california (rows of lit-up cabinets, dark room)
+- [x] Generate hero image for best-retro-arcades-san-diego (vibrant barcade interior)
+- [x] Generate hero image for pinball-arcades-california (close-up pinball machine)
+- [x] Upload all 5 images via webdev asset pipeline and update blogData.ts featuredImage fields
+- [x] Add internal links from venue names in all 5 blog posts to their /venue/[slug] pages
+- [x] Add "Latest from the Blog" section above Staff Picks on homepage showing 3 most recent posts automatically
+- [x] Homepage top section: show only the latest 6 newly added venues (auto-updates when new venues are added)
+- [x] Homepage events section: show nearest 10 upcoming events sorted by nearest date first
+- [x] Submit 9 Tier A Delaware venues via public form at /submit (IDs 60002-60010)
+- [x] Submit eligible Tier B Delaware venues via public form (IDs 60011-60028, 5 skipped)
+- [x] Approve only 9 Tier A venues in admin panel (IDs 60002-60010, venue IDs 60001-60009)
+- [x] Verify approved Tier A venues appear live on /browse (32 total venues confirmed)
+- [x] Deliver final report with submission and approval tables
+- [x] Fix homepage map to show ALL venues (not just newest 6) — map should zoom to fit all markers across all states
+- [x] Disable map auto-zoom on venue card hover — map should NOT zoom when hovering over cards
+- [x] Add click-to-activate overlay on homepage map — map is locked/static until user clicks it
+- [x] Map should show ALL venues across the US at a fixed zoom level until user interacts
+- [x] Add Open Graph meta tags (og:title, og:description, og:image, og:url, og:type) to index.html
+- [x] Add Twitter Card meta tags (twitter:card, twitter:title, twitter:description, twitter:image) to index.html
+- [x] Add dynamic OG/Twitter meta tags for blog posts (show post hero image, title, excerpt)
+- [x] Add dynamic OG/Twitter meta tags for venue pages (show venue image, name, description)
+- [ ] Add individual event detail pages (/events/:id) with dynamic OG/Twitter meta tags (blocked: no event detail route exists yet)
+- [x] Add dynamic OG/Twitter meta tags server-side injection system (blog posts show unique hero images; venue pages show name/description with default image; fallback to site defaults for all other pages)
+- [x] Generate retro pixel art hero image for /events page and set as OG image
+- [x] Fix Google indexing: Inject server-side noscript/SEO content into HTML body for crawlers (unique per page)
+- [x] Fix Google indexing: Inject unique <title> and <meta description> per page in server-side HTML
+- [x] Fix Google indexing: Add JSON-LD structured data in server-side HTML (not client-side useEffect)
+- [x] Fix Google indexing: Ensure production deployment serves server-modified HTML — SSG extensionless files confirmed working on production for all static + blog pages
+- [x] Generate hero image for Delaware expansion blog post
+- [x] Add Delaware expansion blog post to blogData.ts with internal venue links
+- [x] Verify blog post renders correctly with dynamic OG meta tags
+- [x] Fix production OG tags: Register explicit page routes BEFORE static middleware so meta tag injection runs in production
+- [x] Build server-side OG image generation endpoint for blog posts (/api/og/blog/:slug)
+- [x] Generate unique OG images with post title, category, date, and AtariNights branding
+- [x] Integrate auto-generated OG images into metaTags system (always generates unique preview, falls back to featuredImage)
+- [x] Add caching for generated OG images via S3 storage (in-memory cache + S3 persistence)
+- [x] SEO: Update title tags site-wide per audit (homepage, venue, blog, events, submit, about, browse)
+- [x] SEO: Update meta descriptions site-wide per audit (150-160 chars, keyword-rich, unique per page)
+- [x] SEO: Enhance schema markup — EntertainmentBusiness/BarOrPub for venues, Article for blog, BreadcrumbList for all inner pages
+- [x] SEO: Fix keyword targeting in H1/H2 headings and hero copy
+- [x] SEO: Add canonical tags (full absolute URLs) to all pages
+- [x] SEO: Update blog post title format to "[Post Title] | AtariNights"
+- [x] SEO: Add keyword-targeted H2 to VenueDetail hero ("Retro Arcade in [City], [State]")
+- [x] BUG FIX: Social media crawlers getting 403 Forbidden — update robots.txt to allow all crawlers
+- [x] BUG FIX: Social media crawlers getting 403 Forbidden — add crawler-allowlist middleware to Express server
+- [x] BUG FIX: Verify fix works (robots.txt accessible, crawlers get 200 response with OG tags)
+- [x] INVESTIGATE: Platform-level 403 blocking Facebook/social crawlers on production (not Express-level)
+- [x] INVESTIGATE: Check for Manus platform WAF/bot protection config files
+- [x] INVESTIGATE: Simulate Facebook crawler against production URL and analyze response headers
+- [x] FIX: Implement SSG (Static Site Generation) for OG meta tags — generate pre-rendered HTML files at build time
+- [x] FIX: Add scripts/generate-static-pages.mjs to build pipeline (runs after vite build)
+- [x] FIX: Verified 15 static pages generated with correct OG tags (9 static + 6 blog posts)
+- [x] FIX: Updated SSG to generate extensionless files matching exact URL paths (platform CDN doesn't do directory index resolution)
+- [x] FIX: Add venue pages to SSG build script (fetch venue slugs from DB at build time) — 43 venues generated
+- [x] VERIFY: Publish and confirm blog OG tags work on live production (HTTP 200, correct og:title/og:description/og:image for all 6 blog posts + 9 static pages)
+- [x] VERIFY: Confirm venue OG tags work on live production after venue SSG is added (verified: EightyTwo, Musée Mécanique, Coin-Op Gaslamp, Delaware Pinball Collective, Walt's Bar — all returning correct og:title/og:description/og:image)

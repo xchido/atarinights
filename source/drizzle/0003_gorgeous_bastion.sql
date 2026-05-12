@@ -1,0 +1,1 @@
+ALTER TABLE `venues` MODIFY COLUMN `games` json;

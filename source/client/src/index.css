@@ -1,0 +1,476 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ============================================
+   ATARI NIGHTS — "The Woodgrain Cabinet" Design System
+   Warm analog nostalgia: walnut, amber, phosphor glow
+   ============================================ */
+
+@theme inline {
+  --radius-sm: 0px;
+  --radius-md: 2px;
+  --radius-lg: 4px;
+  --radius-xl: 6px;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --font-arcade: 'Press Start 2P', monospace;
+  --font-terminal: 'VT323', monospace;
+  --font-body: 'Space Mono', monospace;
+}
+
+:root {
+  /* Atari Nights palette */
+  --bg-primary:    #2A1A0E;
+  --bg-secondary:  #3B2314;
+  --bg-accent:     #5C3D1E;
+  --signal-orange: #FF6600;
+  --cream:         #F5DEB3;
+  --burnt-sienna:  #C84B11;
+  --highlight-gold:#FFD700;
+  --danger-red:    #CC2200;
+  --success-green: #44AA44;
+  --scanline:      rgba(0,0,0,0.08);
+  --phosphor-glow: rgba(255,102,0,0.15);
+
+  /* Map to shadcn theme tokens */
+  --radius: 4px;
+  --background: oklch(0.18 0.04 55);
+  --foreground: oklch(0.88 0.04 80);
+  --card: oklch(0.22 0.05 50);
+  --card-foreground: oklch(0.88 0.04 80);
+  --popover: oklch(0.22 0.05 50);
+  --popover-foreground: oklch(0.88 0.04 80);
+  --primary: oklch(0.65 0.22 45);
+  --primary-foreground: oklch(0.15 0.03 55);
+  --secondary: oklch(0.30 0.06 50);
+  --secondary-foreground: oklch(0.88 0.04 80);
+  --muted: oklch(0.25 0.04 50);
+  --muted-foreground: oklch(0.65 0.04 80);
+  --accent: oklch(0.35 0.07 50);
+  --accent-foreground: oklch(0.88 0.04 80);
+  --destructive: oklch(0.50 0.20 25);
+  --destructive-foreground: oklch(0.95 0 0);
+  --border: oklch(0.35 0.07 50);
+  --input: oklch(0.28 0.05 50);
+  --ring: oklch(0.65 0.22 45);
+}
+
+/* ============================================
+   BASE STYLES
+   ============================================ */
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--cream);
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* CRT Scanline Overlay — always on */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.06) 2px,
+      rgba(0,0,0,0.06) 4px
+    );
+  }
+
+  /* Reduce scanline on mobile for performance */
+  @media (max-width: 768px) {
+    body::after {
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 3px,
+        rgba(0,0,0,0.03) 3px,
+        rgba(0,0,0,0.03) 6px
+      );
+    }
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [type="button"]:not(:disabled),
+  [type="submit"]:not(:disabled),
+  [type="reset"]:not(:disabled),
+  a[href],
+  select:not(:disabled),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled) {
+    @apply cursor-pointer;
+  }
+
+  ::selection {
+    background: var(--signal-orange);
+    color: var(--bg-primary);
+  }
+}
+
+/* ============================================
+   TYPOGRAPHY CLASSES
+   ============================================ */
+
+.font-arcade {
+  font-family: var(--font-arcade);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.font-terminal {
+  font-family: var(--font-terminal);
+  letter-spacing: 0.02em;
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+/* ============================================
+   PIXEL BORDER MIXIN
+   ============================================ */
+
+.pixel-border {
+  border: 3px solid var(--burnt-sienna);
+  box-shadow:
+    inset -3px -3px 0 #1a0e05,
+    inset 3px 3px 0 #7a4a2a,
+    0 0 12px rgba(255,102,0,0.3);
+}
+
+.pixel-border-gold {
+  border: 3px solid var(--highlight-gold);
+  box-shadow:
+    inset -3px -3px 0 #1a0e05,
+    inset 3px 3px 0 #b8860b,
+    0 0 16px rgba(255,215,0,0.3);
+}
+
+/* ============================================
+   PHOSPHOR GLOW EFFECTS
+   ============================================ */
+
+.glow-orange {
+  text-shadow: 0 0 8px rgba(255,102,0,0.6), 0 0 20px rgba(255,102,0,0.3);
+}
+
+.glow-gold {
+  text-shadow: 0 0 8px rgba(255,215,0,0.6), 0 0 20px rgba(255,215,0,0.3);
+}
+
+.glow-green {
+  text-shadow: 0 0 8px rgba(68,170,68,0.6), 0 0 20px rgba(68,170,68,0.3);
+}
+
+.glow-red {
+  text-shadow: 0 0 8px rgba(204,34,0,0.6), 0 0 20px rgba(204,34,0,0.3);
+}
+
+/* ============================================
+   MARQUEE / TICKER ANIMATION
+   ============================================ */
+
+@keyframes marquee-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee-scroll 30s linear infinite;
+}
+
+/* ============================================
+   CRT FLICKER / POWER ANIMATIONS
+   ============================================ */
+
+@keyframes crt-flicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.97; }
+  75% { opacity: 0.99; }
+}
+
+@keyframes blink-text {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes coin-drop {
+  0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; }
+  70% { transform: translateY(0) rotate(720deg); opacity: 1; }
+  80% { transform: translateY(-30px) rotate(740deg); opacity: 1; }
+  90% { transform: translateY(0) rotate(760deg); opacity: 1; }
+  95% { transform: translateY(-10px) rotate(770deg); opacity: 1; }
+  100% { transform: translateY(0) rotate(780deg); opacity: 1; }
+}
+
+@keyframes crt-off {
+  0% { transform: scale(1, 1); filter: brightness(1); }
+  50% { transform: scale(1.1, 0.01); filter: brightness(2); }
+  100% { transform: scale(0, 0); filter: brightness(0); }
+}
+
+@keyframes phosphor-pulse {
+  0%, 100% { box-shadow: 0 0 12px rgba(255,102,0,0.3); }
+  50% { box-shadow: 0 0 20px rgba(255,102,0,0.5); }
+}
+
+.animate-blink {
+  animation: blink-text 1s step-end infinite;
+}
+
+.animate-coin-drop {
+  animation: coin-drop 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.animate-crt-off {
+  animation: crt-off 0.4s ease-in forwards;
+}
+
+.animate-phosphor-pulse {
+  animation: phosphor-pulse 2s ease-in-out infinite;
+}
+
+/* ============================================
+   BADGE PILLS
+   ============================================ */
+
+.badge-21plus {
+  background: var(--danger-red);
+  color: white;
+}
+
+.badge-all-ages {
+  background: var(--success-green);
+  color: white;
+}
+
+.badge-featured {
+  background: var(--highlight-gold);
+  color: var(--bg-primary);
+}
+
+.badge-pinball {
+  background: var(--burnt-sienna);
+  color: var(--cream);
+}
+
+.badge-free-play {
+  background: var(--signal-orange);
+  color: var(--bg-primary);
+}
+
+.badge-food {
+  background: var(--bg-accent);
+  color: var(--cream);
+}
+
+/* ============================================
+   SCROLLBAR STYLING
+   ============================================ */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--burnt-sienna);
+  border: 1px solid var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--signal-orange);
+}
+
+/* ============================================
+   LEAFLET MAP OVERRIDES
+   ============================================ */
+
+.leaflet-container {
+  background: var(--bg-primary) !important;
+  font-family: var(--font-body) !important;
+}
+
+.leaflet-popup-content-wrapper {
+  background: var(--bg-secondary) !important;
+  color: var(--cream) !important;
+  border: 2px solid var(--burnt-sienna) !important;
+  border-radius: 2px !important;
+  box-shadow: 0 0 12px rgba(255,102,0,0.3) !important;
+}
+
+.leaflet-popup-tip {
+  background: var(--bg-secondary) !important;
+  border: 1px solid var(--burnt-sienna) !important;
+}
+
+.leaflet-popup-close-button {
+  color: var(--signal-orange) !important;
+}
+
+.leaflet-control-zoom a {
+  background: var(--bg-secondary) !important;
+  color: var(--signal-orange) !important;
+  border-color: var(--burnt-sienna) !important;
+}
+
+.leaflet-control-attribution {
+  background: rgba(42,26,14,0.8) !important;
+  color: var(--burnt-sienna) !important;
+  font-size: 10px !important;
+}
+
+.leaflet-control-attribution a {
+  color: var(--signal-orange) !important;
+}
+
+/* ============================================
+   CONTAINER OVERRIDES
+   ============================================ */
+
+@layer components {
+  .container {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .flex {
+    min-height: 0;
+    min-width: 0;
+  }
+
+  @media (min-width: 640px) {
+    .container {
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container {
+      padding-left: 2rem;
+      padding-right: 2rem;
+      max-width: 1400px;
+    }
+  }
+}
+
+
+/* ============================================
+   Blog Article Content Styles
+   ============================================ */
+
+.blog-content {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: oklch(0.85 0.02 75);
+}
+
+.blog-content h2 {
+  font-family: 'VT323', monospace;
+  font-size: 1.75rem;
+  color: var(--signal-orange);
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid oklch(0.5 0.1 50 / 0.3);
+}
+
+.blog-content h3 {
+  font-family: 'VT323', monospace;
+  font-size: 1.4rem;
+  color: var(--highlight-gold);
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+}
+
+.blog-content p {
+  margin-bottom: 1.25rem;
+}
+
+.blog-content strong {
+  color: var(--signal-orange);
+  font-weight: 700;
+}
+
+.blog-content em {
+  color: var(--highlight-gold);
+  font-style: italic;
+}
+
+.blog-content a {
+  color: var(--signal-orange);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.2s;
+}
+
+.blog-content a:hover {
+  color: var(--highlight-gold);
+}
+
+.blog-content ul,
+.blog-content ol {
+  margin-bottom: 1.25rem;
+  padding-left: 1.5rem;
+}
+
+.blog-content li {
+  margin-bottom: 0.5rem;
+}
+
+.blog-content ul li::marker {
+  color: var(--signal-orange);
+}
+
+.blog-content blockquote {
+  border-left: 3px solid var(--signal-orange);
+  padding-left: 1rem;
+  margin: 1.5rem 0;
+  color: oklch(0.75 0.02 75);
+  font-style: italic;
+}
